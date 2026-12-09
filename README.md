@@ -13,4 +13,4 @@ To update rates, use the ••• menu → **Update rates (admin)**, then repla
 
 ## Sign-in
 
-`src/worker.js` runs in front of the page: people enter their @toromont.com email, get a 6-digit code from `cards@davidwhite.app`, and stay signed in for 30 days. Codes expire after 10 minutes, work once and lock after 5 wrong tries. Codes and sessions are stored in the `davidwhite-auth` D1 database; settings are in `wrangler.jsonc`. This replaced Cloudflare Access (Zero Trust) in December 2026.
+`src/worker.js` runs in front of the page: people enter their @toromont.com email, get a 6-digit code from `sign-in@davidwhite.app`, and stay signed in for 30 days. Codes expire after 10 minutes, work once and lock after 5 wrong tries. Codes and sessions are stored in the `davidwhite-auth` D1 database; settings are in `wrangler.jsonc`. This replaced Cloudflare Access (Zero Trust) in December 2026.

@@ -20,13 +20,13 @@
     { "binding": "DB", "database_name": "davidwhite-auth", "database_id": "77138aa0-32df-4337-a112-dd26337627e0" }
   ],
   // Cloudflare Email Service sends the one-time codes
-  "send_email": [{ "name": "EMAIL", "allowed_sender_addresses": ["cards@davidwhite.app"] }],
+  "send_email": [{ "name": "EMAIL", "allowed_sender_addresses": ["sign-in@davidwhite.app"] }],
   "vars": {
     "BASE": "/battlefield-rate-card",
     "APP_ID": "rate-card",
     "APP_NAME_EN": "Rate Card Builder",
     "APP_NAME_FR": "Outil de grille tarifaire",
-    "EMAIL_FROM": "cards@davidwhite.app",
+    "EMAIL_FROM": "sign-in@davidwhite.app",
     // Comma-separated email domains allowed to sign in
     "ALLOWED_EMAIL_DOMAINS": "toromont.com"
   }
