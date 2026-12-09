@@ -2,13 +2,32 @@
   // Deploys this app to https://davidwhite.app/battlefield-rate-card/ on Cloudflare Workers.
   // Cloudflare rebuilds and redeploys automatically on every push to main.
   "name": "battlefield-rate-card",
+  "main": "src/worker.js",
   "compatibility_date": "2026-11-25",
   "workers_dev": false,
   "routes": [
     { "pattern": "davidwhite.app/battlefield-rate-card*", "zone_name": "davidwhite.app" }
   ],
+  // The Worker (src/worker.js) runs first on every request: it handles the emailed-code
+  // sign-in and only serves these files to signed-in @toromont.com users.
   "assets": {
     "directory": ".",
-    "base_path": "/battlefield-rate-card"
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+  // Sign-in codes and sessions (shared with the other davidwhite.app tools, kept apart by APP_ID)
+  "d1_databases": [
+    { "binding": "DB", "database_name": "davidwhite-auth", "database_id": "77138aa0-32df-4337-a112-dd26337627e0" }
+  ],
+  // Cloudflare Email Service sends the one-time codes
+  "send_email": [{ "name": "EMAIL", "allowed_sender_addresses": ["cards@davidwhite.app"] }],
+  "vars": {
+    "BASE": "/battlefield-rate-card",
+    "APP_ID": "rate-card",
+    "APP_NAME_EN": "Rate Card Builder",
+    "APP_NAME_FR": "Outil de grille tarifaire",
+    "EMAIL_FROM": "cards@davidwhite.app",
+    // Comma-separated email domains allowed to sign in
+    "ALLOWED_EMAIL_DOMAINS": "toromont.com"
   }
 }
